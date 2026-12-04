@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SearchBar from "./SearchBar";
@@ -26,7 +26,7 @@ const TITLE = "Плесо".split("");
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = root.current;
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -87,6 +87,9 @@ export default function Hero() {
   }, []);
 
   return (
+    // Обгортка потрібна, бо ScrollTrigger при pin загортає секцію у свій блок;
+    // React прибирає цей div, а не секцію, тож перехід між сторінками не ламається.
+    <div>
     <section ref={root} data-dark-top className="grain relative h-[100svh] min-h-[38rem] overflow-hidden bg-deep text-paper">
       <div className="h-scene absolute inset-0 will-change-transform" style={{ transformOrigin: `${SCENE.focus.x}% ${SCENE.focus.y}%` }}>
         <div className="h-push absolute inset-0" style={{ transformOrigin: `${SCENE.focus.x}% ${SCENE.focus.y}%` }}>
@@ -141,5 +144,6 @@ export default function Hero() {
       <div className="h-bar pointer-events-none absolute inset-x-0 top-0 z-10 h-1/2 origin-top bg-[#04090b]" />
       <div className="h-bar pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/2 origin-bottom bg-[#04090b]" />
     </section>
+    </div>
   );
 }
