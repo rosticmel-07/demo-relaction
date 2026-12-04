@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# згенеровані файли, які сайт не використовує (лишаються локально)
+public/img/gen/hero-out.mp4
+public/img/gen/*-mob.jpg
+public/img/gen/fog.png
